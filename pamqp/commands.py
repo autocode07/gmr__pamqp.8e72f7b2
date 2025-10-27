@@ -1179,7 +1179,7 @@ class Queue:
     frame_id = 50  # AMQP Frame ID
     index = 0x00320000  # pamqp Mapping Index
 
-    class Declare(base.Frame):
+    class Declare():
         """Declare queue, create if needed
 
         This method creates or checks a queue. When creating a new queue the
