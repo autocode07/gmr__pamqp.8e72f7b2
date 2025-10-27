@@ -171,13 +171,6 @@ def long_str(value: bytes) -> typing.Tuple[int, typing.Union[str, bytes]]:
     :raises ValueError: when the binary data can not be unpacked
 
     """
-    try:
-        length = common.Struct.integer.unpack(value[0:4])[0]
-        return length + 4, value[4:length + 4].decode('utf-8')
-    except TypeError:
-        raise ValueError('Could not unpack long string value')
-    except UnicodeDecodeError:
-        return length + 4, value[4:length + 4]
 
 
 def octet(value: bytes) -> typing.Tuple[int, int]:
