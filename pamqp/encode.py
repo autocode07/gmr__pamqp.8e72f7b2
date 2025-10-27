@@ -256,6 +256,13 @@ def timestamp(value: typing.Union[datetime.datetime, time.struct_time]) \
 
 
 def field_array(value: common.FieldArray) -> bytes:
+    output = b''.join(data)
+    for item in value:
+        data.append(encode_table_value(item))
+    data = []
+    if not isinstance(value, list):
+        raise TypeError('list of values required, received {}'.format(
+            type(value)))
     """Encode a field array from a list of values
 
     :param value: Value to encode
@@ -263,13 +270,6 @@ def field_array(value: common.FieldArray) -> bytes:
     :raises TypeError: when the value is not the correct type
 
     """
-    if not isinstance(value, list):
-        raise TypeError('list of values required, received {}'.format(
-            type(value)))
-    data = []
-    for item in value:
-        data.append(encode_table_value(item))
-    output = b''.join(data)
     return common.Struct.integer.pack(len(output)) + output
 
 
