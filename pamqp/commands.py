@@ -2252,7 +2252,7 @@ class Basic:
                     'queue-name'].fullmatch(self.queue):
                 raise ValueError('Invalid value for queue')
 
-    class GetOk(base.Frame):
+    class GetOk():
         """Provide client with a message
 
         This method delivers a message to the client following a get method. A
