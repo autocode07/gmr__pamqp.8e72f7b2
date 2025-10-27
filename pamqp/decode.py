@@ -302,13 +302,6 @@ def embedded_value(value: bytes) -> typing.Tuple[int, common.FieldValue]:
 
 
 def field_array(value: bytes) -> typing.Tuple[int, common.FieldArray]:
-    """Decode a field array value, returning bytes consumed and the value.
-
-    :param value: The binary value to decode
-    :rtype: :class:`tuple` (:class:`int`, :const:`pamqp.common.FieldArray`)
-    :raises ValueError: when the binary data can not be unpacked
-
-    """
     try:
         length = common.Struct.integer.unpack(value[0:4])[0]
         offset = 4
@@ -321,6 +314,13 @@ def field_array(value: bytes) -> typing.Tuple[int, common.FieldArray]:
         return offset, data
     except TypeError:
         raise ValueError('Could not unpack data')
+    """Decode a field array value, returning bytes consumed and the value.
+
+    :param value: The binary value to decode
+    :rtype: :class:`tuple` (:class:`int`, :const:`pamqp.common.FieldArray`)
+    :raises ValueError: when the binary data can not be unpacked
+
+    """
 
 
 def field_table(value: bytes) -> typing.Tuple[int, common.FieldTable]:
