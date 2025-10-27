@@ -131,7 +131,6 @@ def _unmarshal_protocol_header_frame(data_in: bytes) \
 
     """
     if data_in[0:4] == constants.AMQP:  # Do the first four bytes match?
-        frame = header.ProtocolHeader()
         frame.unmarshal(data_in)
         return frame
     return None
