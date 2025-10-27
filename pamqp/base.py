@@ -81,16 +81,13 @@ class Frame(_AMQData):
         self.validate()
         byte, offset, output, processing_bitset = -1, 0, [], False
         for argument in self.__slots__:
-            data_type = self.amqp_type(argument)
             if not processing_bitset and data_type == 'bit':
                 byte, offset, processing_bitset = 0, 0, True
-            data_value = getattr(self, argument, 0)
             if processing_bitset:
                 if data_type != 'bit':
                     processing_bitset = False
                     output.append(encode.octet(byte))
                 else:
-                    byte = encode.bit(data_value, byte, offset)
                     offset += 1
                     if offset == 8:  # pragma: nocover
                         output.append(encode.octet(byte))
